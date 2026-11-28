@@ -1,25 +1,200 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testando o GitHub Pages!</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0xJUL14://notes</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>$ echo "Oie, GitHub Pages!"</h1>
+<div id="app">
+<canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+<div class="content">
 
-  <div class="card">
-    <h2>Testando o Github Pages</h2>
-    <p>Estou aprendendo a usar meu conhecimento em HTML, CSS e JavaScript no GitHub Pages!</p>
+  <!-- HEADER -->
+  <header>
+    <div class="logo glitch">&gt;_ 0xjuL14 <span class="cur">_</span></div>
+    <div class="sub">// sistema de anotações pessoal · cibersegurança · sistemas · devsecops</div>
+    <div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap">
+      <span id="adminBadge">&#9889; MODO ADMIN ATIVO</span>
+      <button id="adminExitBtn" onclick="exitAdmin()">[ sair do admin ]</button>
+    </div>
+    <div id="bannerWrap" style="margin-top:.85rem;">
+      <img src="https://raw.githubusercontent.com/0xjuL14/0xjuL14/8f1034a19e38e28781c943065fbf18a2a146b6f5/assets/0xjuL14%20banner%201400x400px%20alta%20qualidade.png" alt="0xjuL14 banner" style="width:100%;border:1px solid rgba(57,255,20,.25);display:block;">
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <div class="about-wrap">
+    <section class="about-panel" id="aboutMe">
+      <div class="about-title">// ABOUT_ME</div>
+
+      <!-- Terminal full width -->
+      <div class="term-win">
+        <div class="term-bar">
+          <span class="term-path">~/.profile</span>
+          <span class="term-dots-right">
+            <span class="term-wbtn">v</span>
+            <span class="term-wbtn">^</span>
+            <span class="term-wbtn term-wbtn-close">x</span>
+          </span>
+        </div>
+        <div class="term-body">
+
+          <div class="term-block">
+            <div class="term-row"><span class="term-prompt">&#10095;</span><span class="term-cmd">whoami</span></div>
+            <div class="term-out">0xJuL14 &mdash; security researcher &amp; hacker in training</div>
+          </div>
+
+          <div class="term-block">
+            <div class="term-row"><span class="term-prompt">&#10095;</span><span class="term-cmd">cat /etc/location</span></div>
+            <div class="term-out">Brasil &#127463;&#127479;</div>
+          </div>
+
+          <div class="term-block">
+            <div class="term-row"><span class="term-prompt">&#10095;</span><span class="term-cmd">cat interests.txt</span></div>
+            <div class="term-out">CTF competitions, pentesting, reverse engineering</div>
+          </div>
+
+          <div class="term-block">
+            <div class="term-row"><span class="term-prompt">&#10095;</span><span class="term-cmd">echo $STATUS</span></div>
+            <div class="term-out about-text-dyn">Sempre estudando, sempre quebrando coisas</div>
+          </div>
+
+          <div class="term-block" style="margin-bottom:0">
+            <div class="term-row" style="margin-bottom:0">
+              <span class="term-prompt" style="animation:blink 1s infinite">&#10095;</span>
+              <span style="color:var(--g);animation:blink 1s infinite;font-size:.88rem">&#9608;</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- /Terminal -->
+
+      <div class="about-meta">
+        <span class="about-chip">Bento Gon&ccedil;alves &middot; RS</span>
+        <span class="about-chip">Security Researcher</span>
+        <span class="about-chip">CTF &middot; Pentesting &middot; RevEng</span>
+        <span class="about-chip">Linux &middot; DevSecOps</span>
+      </div>
+
+      <div class="about-actions" style="margin-top:.9rem">
+        <button class="about-btn p" onclick="openCv()">[ VER CURR&Iacute;CULO ]</button>
+        <button class="about-btn admin-only" onclick="openAboutEditor()">[ EDITAR ABOUT ]</button>
+      </div>
+    </section>
   </div>
 
-  <div class="card">
-    <h2>JavaScript funcionando?</h2>
-    <button id="btn">Clique aqui</button>
-    <p id="msg"></p>
+  <!-- SEARCH -->
+  <div class="search-row">
+    <span class="prompt">[juh@0xjul14 ~]$</span>
+    <input id="searchInput" placeholder="grep -r 'termo' ./notas/" oninput="doSearch(this.value)">
   </div>
 
-  <script src="script.js"></script>
+  <!-- NAV TAGS -->
+  <nav id="tagNav">
+    <button class="tag-btn active" onclick="setTag('all',this)">[ ALL ]</button>
+    <button class="tag-btn" onclick="setTag('cybersec',this)">[ CYBERSEC ]</button>
+    <button class="tag-btn p" onclick="setTag('linux',this)">[ LINUX ]</button>
+    <button class="tag-btn" onclick="setTag('redes',this)">[ REDES ]</button>
+    <button class="tag-btn p" onclick="setTag('ctf',this)">[ CTF ]</button>
+    <button class="tag-btn" onclick="setTag('devsec',this)">[ DEVSEC ]</button>
+    <button class="tag-btn p" onclick="setTag('clang',this)">[ C LANG ]</button>
+    <button class="tag-btn" onclick="setTag('writeup',this)">[ WRITEUP ]</button>
+    <button class="tag-btn p" onclick="setTag('aulas',this)">[ AULAS ]</button>
+  </nav>
+
+  <button id="addNoteBtn" class="admin-only" onclick="openEditor(null)"><span style="color:var(--p)">+</span> [ NOVA NOTA ]</button>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">// nenhuma nota encontrada</div>
+</div>
+
+<!-- VIEW MODAL -->
+<div id="modalBg" onclick="bgClose(event)">
+  <div id="modalBox">
+    <button id="mClose" onclick="closeModal()">[ &times; fechar ]</button>
+    <div id="mTag"></div><div id="mTitle"></div>
+    <div class="mbody" id="mBody"></div>
+    <div id="mMeta"></div>
+    <div class="admin-only" style="display:flex;gap:.5rem;margin-top:1rem">
+      <button class="e-btn" onclick="editFromModal()" style="flex:0 0 auto;padding:.3rem .8rem">[ &#9998; editar ]</button>
+      <button class="e-btn danger" onclick="deleteFromModal()" style="flex:0 0 auto;padding:.3rem .8rem">[ &times; excluir ]</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDITOR MODAL -->
+<div id="editorBg" onclick="editorBgClose(event)">
+  <div id="editorBox">
+    <h2 id="editorTitle" style="font-size:.85rem;color:var(--p);letter-spacing:.1em;margin-bottom:1rem">// NOVA NOTA</h2>
+    <input type="hidden" id="editId">
+    <div class="e-field"><label class="e-label">T&Iacute;TULO</label><input class="e-input" id="eTitle" placeholder="ex: Comandos nmap"></div>
+    <div class="e-field"><label class="e-label">TAG</label><select class="e-select" id="eTag"><option value="cybersec">cybersec</option><option value="linux">linux</option><option value="redes">redes</option><option value="ctf">ctf</option><option value="devsec">devsec</option><option value="clang">clang</option><option value="writeup">writeup</option><option value="aulas">aulas</option><option value="cripto">cripto</option></select></div>
+    <div class="e-field"><label class="e-label">PREVIEW</label><textarea class="e-textarea" id="ePrev" rows="2"></textarea></div>
+    <div class="e-field"><label class="e-label">CORPO (HTML permitido)</label><textarea class="e-textarea" id="eBody" rows="10"></textarea><div class="e-hint">No editor do About: linha 1=resumo, 2=perfil, 3=email, 4=github, 5=linkedin, 6=local</div></div>
+    <div class="e-row"><button class="e-btn" onclick="closeEditor()">[ cancelar ]</button><button class="e-btn primary" onclick="saveNote()">[ &#10003; salvar ]</button></div>
+  </div>
+</div>
+
+<!-- CV MODAL -->
+<div id="cvBg" onclick="cvBgClose(event)">
+  <div id="cvBox">
+    <button id="cvClose" onclick="closeCv()">[ &times; fechar ]</button>
+    <div class="cv-tag">// CURR&Iacute;CULO &middot; ABOUT_ME</div>
+    <div class="cv-title" id="cvName">juh / 0xjuL14</div>
+    <div class="cv-topline" id="cvSummary">Estudante de ciberseguran&ccedil;a com foco em Linux, redes, an&aacute;lise de vulnerabilidades, CTFs e fundamentos de DevSecOps.</div>
+    <div class="cv-grid">
+      <section class="cv-card"><h3>// PERFIL</h3><p id="cvProfile">Curiosa, pr&aacute;tica e orientada a laborat&oacute;rio. Aprende por terminal, TryHackMe e HackTheBox.</p></section>
+      <section class="cv-card"><h3>// CONTATO</h3><ul class="cv-list"><li id="cvEmail">email: seuemail@exemplo.com</li><li id="cvGithub">github: github.com/0xjuL14</li><li id="cvLinkedin">linkedin: linkedin.com/in/seuperfil</li><li id="cvLocation">local: Bento Gon&ccedil;alves &middot; RS &middot; Brasil</li></ul></section>
+      <section class="cv-card"><h3>// STACK</h3><ul class="cv-list"><li>Linux / Kali / Debian</li><li>Redes, SSH, SMB, TCP/IP</li><li>Reconhecimento, OSINT, enumera&ccedil;&atilde;o</li><li>Criptografia, hashes, autentica&ccedil;&atilde;o</li><li>CTF, shell scripting, pentesting</li><li>DevSecOps, hardening</li></ul></section>
+      <section class="cv-card"><h3>// FORMA&Ccedil;&Atilde;O</h3><ul class="cv-list"><li>An&aacute;lise e Desenvolvimento de Sistemas</li><li>Estudos pr&aacute;ticos em plataformas hands-on</li><li>TryHackMe &middot; HackTheBox &middot; CS50 Cybersecurity</li></ul></section>
+
+      <section class="cv-card" style="grid-column:1/-1"><h3>// OBJETIVO &amp; FILOSOFIA PESSOAL (&nbsp;&bull;&#768;&omega;&bull;&#769;&nbsp;)&#10023;</h3>
+        <p class="cv-philosophy">
+          Estou procurando por est&aacute;gio ou trabalho na &aacute;rea de TI para adquirir experi&ecirc;ncia e entrar na &aacute;rea de Cybersecurity.
+          Al&eacute;m de estar necessitando financeiramente, busco uma oportunidade de aprimorar e desenvolver minhas habilidades profissionais e qualidade de vida.<br><br>
+          Amo aprender coisas novas todos os dias. Acredito totalmente no meu conhecimento e principalmente na minha <span class="highlight">capacidade de aprender</span>.
+          Sou <span class="highlight">criativa, comunicativa, expressiva</span>. Adoro me inspirar com ideias, m&eacute;todos novos e feedbacks.
+          Busco uma vaga com possibilidade de crescimento onde eu possa usar todo o meu potencial e encontrar um lugar que me acolha
+          &mdash; mesmo sendo autista e possuir TDAH. <span style="color:rgba(23,255,62,.35);font-size:.67rem">(laudos dispon&iacute;veis se solicitado)</span>
+        </p>
+      </section>
+
+      <section class="cv-card" style="grid-column:1/-1"><h3>// SKILLS</h3>
+        <div class="cv-skills-grid">
+          <span class="cv-skill-tag key">Aten&ccedil;&atilde;o aos detalhes</span>
+          <span class="cv-skill-tag key">Pensamento cr&iacute;tico</span>
+          <span class="cv-skill-tag key">Curiosidade</span>
+          <span class="cv-skill-tag key">Responsabilidade</span>
+          <span class="cv-skill-tag key">Foco em resultado</span>
+          <span class="cv-skill-tag">&Eacute;tica</span>
+          <span class="cv-skill-tag">Gerenciamento de Tarefas</span>
+          <span class="cv-skill-tag">Organiza&ccedil;&atilde;o</span>
+          <span class="cv-skill-tag">Linux (b&aacute;sico)</span>
+          <span class="cv-skill-tag">Colabora&ccedil;&atilde;o</span>
+          <span class="cv-skill-tag">Gerenciamento de Tempo</span>
+          <span class="cv-skill-tag">Agilidade</span>
+          <span class="cv-skill-tag">Ingl&ecirc;s (fluente)</span>
+          <span class="cv-skill-tag">Design Visual</span>
+          <span class="cv-skill-tag">Trabalho em equipe</span>
+          <span class="cv-skill-tag">Criatividade</span>
+          <span class="cv-skill-tag">Pontualidade</span>
+          <span class="cv-skill-tag">GitHub</span>
+          <span class="cv-skill-tag">C Programming Language</span>
+        </div>
+      </section>
+    </div>
+    <div class="cv-links"><a class="cv-link" href="#aboutMe">[ about ]</a><a class="cv-link" href="#">[ github ]</a><a class="cv-link" href="#">[ linkedin ]</a></div>
+  </div>
+</div>
+
+<div id="statusBar"><span id="stL">&gt; online | notas: 0</span><span id="stR"></span></div>
+</div>
+<div id="toast"></div>
+
+<script src="js/notes.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
