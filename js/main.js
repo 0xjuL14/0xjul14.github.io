@@ -7,7 +7,7 @@ let nextId=Math.max(...NOTES.map(n=>n.id))+1,curTag="all",curSearch="",modalNote
 // Atalho: Ctrl+Shift+A. Para trocar a senha, gere o SHA-256 dela e cole em ADMIN_HASH.
 // Nunca escreva a senha em texto aqui: este repositório é público.
 // Obs.: o modo admin roda só no navegador; ele esconde botões, não protege dados.
-const ADMIN_HASH = "2018f4ffdf70492f0144fbaa5f95a9e534cac5c3a1168550a90e93a95e1b221d";
+const ADMIN_HASH = "4ab49fc042406d6ba7867b9e2e0f9677ceb1240af624c20ca373518de5c5afcc";
 
 async function sha256(str){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
