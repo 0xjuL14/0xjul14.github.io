@@ -31,13 +31,6 @@ function exitAdmin(){
 function syncAbout(){
   const dyn=document.querySelector(".about-text-dyn");
   if(dyn) dyn.textContent=ABOUT.text;
-  document.getElementById("cvName").textContent="juh / 0xjuL14";
-  document.getElementById("cvSummary").textContent=ABOUT.summary;
-  document.getElementById("cvProfile").textContent=ABOUT.profile;
-  document.getElementById("cvEmail").textContent=ABOUT.email;
-  document.getElementById("cvGithub").textContent=ABOUT.github;
-  document.getElementById("cvLinkedin").textContent=ABOUT.linkedin;
-  document.getElementById("cvLocation").textContent=ABOUT.location;
 }
 
 function render(){
@@ -90,12 +83,12 @@ function openEditor(id){
   document.getElementById("editorBg").classList.add("open");
 }
 function openAboutEditor(){
-  document.getElementById("editorTitle").textContent="// EDITAR ABOUT / CURRÍCULO";
+  document.getElementById("editorTitle").textContent="// EDITAR ABOUT";
   document.getElementById("editId").value="about";
   document.getElementById("eTitle").value=ABOUT.name;
   document.getElementById("eTag").value="cybersec";
   document.getElementById("ePrev").value=ABOUT.text;
-  document.getElementById("eBody").value=[ABOUT.summary,ABOUT.profile,ABOUT.email,ABOUT.github,ABOUT.linkedin,ABOUT.location].join("\n");
+  document.getElementById("eBody").value="";
   document.getElementById("editorBg").classList.add("open");
 }
 function closeEditor(){document.getElementById("editorBg").classList.remove("open");}
@@ -105,17 +98,14 @@ const PU_TAGS=["linux","ctf","clang","aulas","cripto"];
 
 function saveNote(){
   const title=document.getElementById("eTitle").value.trim(),tag=document.getElementById("eTag").value,prev=document.getElementById("ePrev").value.trim(),body=document.getElementById("eBody").value.trim();
-  if(!title||!prev||!body){toast("// preencha todos os campos");return;}
   const idRaw=document.getElementById("editId").value,today=new Date().toISOString().slice(0,10);
-  if(idRaw==="about"){const lines=body.split("\n").map(s=>s.trim()).filter(Boolean);ABOUT.name=title;ABOUT.text=prev;ABOUT.summary=lines[0]||ABOUT.summary;ABOUT.profile=lines[1]||ABOUT.profile;ABOUT.email=lines[2]||ABOUT.email;ABOUT.github=lines[3]||ABOUT.github;ABOUT.linkedin=lines[4]||ABOUT.linkedin;ABOUT.location=lines[5]||ABOUT.location;syncAbout();closeEditor();toast("// about atualizado");return;}
+  // about: só precisa do título e do status
+  if(idRaw==="about"){if(!title||!prev){toast("// preencha título e status");return;}ABOUT.name=title;ABOUT.text=prev;syncAbout();closeEditor();toast("// about atualizado");return;}
+  if(!title||!prev||!body){toast("// preencha todos os campos");return;}
   if(idRaw){const idx=NOTES.findIndex(n=>n.id===parseInt(idRaw));NOTES[idx]={...NOTES[idx],title,tag,prev,body,date:today,pu:PU_TAGS.includes(tag)};toast("// nota atualizada");}
   else{NOTES.unshift({id:nextId++,tag,pu:PU_TAGS.includes(tag),title,date:today,prev,body});toast("// nota criada");}
   closeEditor();render();
 }
-
-function openCv(){document.getElementById("cvBg").classList.add("open");}
-function closeCv(){document.getElementById("cvBg").classList.remove("open");}
-function cvBgClose(e){if(e.target===document.getElementById("cvBg"))closeCv();}
 
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 
@@ -134,6 +124,6 @@ render();syncAbout();
 
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey&&e.shiftKey&&e.key==="A"){e.preventDefault();enterAdmin();return;}
-  if(e.key==="Escape"){if(document.getElementById("editorBg").classList.contains("open"))closeEditor();else if(document.getElementById("cvBg").classList.contains("open"))closeCv();else if(document.getElementById("modalBg").classList.contains("open"))closeModal();}
+  if(e.key==="Escape"){if(document.getElementById("editorBg").classList.contains("open"))closeEditor();else if(document.getElementById("modalBg").classList.contains("open"))closeModal();}
   if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();document.getElementById("searchInput").focus();}
 });

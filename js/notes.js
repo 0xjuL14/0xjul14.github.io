@@ -139,11 +139,5 @@ tcp.flags.syn == 1           # pacotes SYN
 
 const ABOUT={
   name:"juh / 0xjuL14 — estudante de cibersegurança",
-  text:"Sempre estudando, sempre quebrando coisas",
-  summary:"Estudante de cibersegurança com foco em Linux, redes, CTFs e DevSecOps.",
-  profile:"Curiosa, prática e orientada a laboratório. Aprende por terminal, TryHackMe e HackTheBox.",
-  email:"email: seuemail@exemplo.com",
-  github:"github: github.com/seuusuario",
-  linkedin:"linkedin: linkedin.com/in/seuperfil",
-  location:"local: Bento Gonçalves · RS · Brasil"
+  text:"Sempre estudando, sempre quebrando coisas"
 };
