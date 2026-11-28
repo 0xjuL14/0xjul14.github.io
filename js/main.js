@@ -3,10 +3,7 @@
 // próximo id livre = maior id existente + 1 (evita ids repetidos)
 let nextId=Math.max(...NOTES.map(n=>n.id))+1,curTag="all",curSearch="",modalNoteId=null;
 
-// ── ADMIN MODE ───────────────────────────────────────────────────────────────
-// Atalho: Ctrl+Shift+A. Para trocar a senha, gere o SHA-256 dela e cole em ADMIN_HASH.
-// Nunca escreva a senha em texto aqui: este repositório é público.
-// Obs.: o modo admin roda só no navegador; ele esconde botões, não protege dados.
+
 const ADMIN_HASH = "4ab49fc042406d6ba7867b9e2e0f9677ceb1240af624c20ca373518de5c5afcc";
 
 async function sha256(str){
