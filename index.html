@@ -81,7 +81,6 @@
       </div>
 
       <div class="about-actions" style="margin-top:.9rem">
-        <button class="about-btn p" onclick="openCv()">[ VER CURR&Iacute;CULO ]</button>
         <button class="about-btn admin-only" onclick="openAboutEditor()">[ EDITAR ABOUT ]</button>
       </div>
     </section>
@@ -133,60 +132,8 @@
     <div class="e-field"><label class="e-label">T&Iacute;TULO</label><input class="e-input" id="eTitle" placeholder="ex: Comandos nmap"></div>
     <div class="e-field"><label class="e-label">TAG</label><select class="e-select" id="eTag"><option value="cybersec">cybersec</option><option value="linux">linux</option><option value="redes">redes</option><option value="ctf">ctf</option><option value="devsec">devsec</option><option value="clang">clang</option><option value="writeup">writeup</option><option value="aulas">aulas</option><option value="cripto">cripto</option></select></div>
     <div class="e-field"><label class="e-label">PREVIEW</label><textarea class="e-textarea" id="ePrev" rows="2"></textarea></div>
-    <div class="e-field"><label class="e-label">CORPO (HTML permitido)</label><textarea class="e-textarea" id="eBody" rows="10"></textarea><div class="e-hint">No editor do About: linha 1=resumo, 2=perfil, 3=email, 4=github, 5=linkedin, 6=local</div></div>
+    <div class="e-field"><label class="e-label">CORPO (HTML permitido)</label><textarea class="e-textarea" id="eBody" rows="10"></textarea></div>
     <div class="e-row"><button class="e-btn" onclick="closeEditor()">[ cancelar ]</button><button class="e-btn primary" onclick="saveNote()">[ &#10003; salvar ]</button></div>
-  </div>
-</div>
-
-<!-- CV MODAL -->
-<div id="cvBg" onclick="cvBgClose(event)">
-  <div id="cvBox">
-    <button id="cvClose" onclick="closeCv()">[ &times; fechar ]</button>
-    <div class="cv-tag">// CURR&Iacute;CULO &middot; ABOUT_ME</div>
-    <div class="cv-title" id="cvName">juh / 0xjuL14</div>
-    <div class="cv-topline" id="cvSummary">Estudante de ciberseguran&ccedil;a com foco em Linux, redes, an&aacute;lise de vulnerabilidades, CTFs e fundamentos de DevSecOps.</div>
-    <div class="cv-grid">
-      <section class="cv-card"><h3>// PERFIL</h3><p id="cvProfile">Curiosa, pr&aacute;tica e orientada a laborat&oacute;rio. Aprende por terminal, TryHackMe e HackTheBox.</p></section>
-      <section class="cv-card"><h3>// CONTATO</h3><ul class="cv-list"><li id="cvEmail">email: seuemail@exemplo.com</li><li id="cvGithub">github: github.com/0xjuL14</li><li id="cvLinkedin">linkedin: linkedin.com/in/seuperfil</li><li id="cvLocation">local: Bento Gon&ccedil;alves &middot; RS &middot; Brasil</li></ul></section>
-      <section class="cv-card"><h3>// STACK</h3><ul class="cv-list"><li>Linux / Kali / Debian</li><li>Redes, SSH, SMB, TCP/IP</li><li>Reconhecimento, OSINT, enumera&ccedil;&atilde;o</li><li>Criptografia, hashes, autentica&ccedil;&atilde;o</li><li>CTF, shell scripting, pentesting</li><li>DevSecOps, hardening</li></ul></section>
-      <section class="cv-card"><h3>// FORMA&Ccedil;&Atilde;O</h3><ul class="cv-list"><li>An&aacute;lise e Desenvolvimento de Sistemas</li><li>Estudos pr&aacute;ticos em plataformas hands-on</li><li>TryHackMe &middot; HackTheBox &middot; CS50 Cybersecurity</li></ul></section>
-
-      <section class="cv-card" style="grid-column:1/-1"><h3>// OBJETIVO &amp; FILOSOFIA PESSOAL (&nbsp;&bull;&#768;&omega;&bull;&#769;&nbsp;)&#10023;</h3>
-        <p class="cv-philosophy">
-          Estou procurando por est&aacute;gio ou trabalho na &aacute;rea de TI para adquirir experi&ecirc;ncia e entrar na &aacute;rea de Cybersecurity.
-          Al&eacute;m de estar necessitando financeiramente, busco uma oportunidade de aprimorar e desenvolver minhas habilidades profissionais e qualidade de vida.<br><br>
-          Amo aprender coisas novas todos os dias. Acredito totalmente no meu conhecimento e principalmente na minha <span class="highlight">capacidade de aprender</span>.
-          Sou <span class="highlight">criativa, comunicativa, expressiva</span>. Adoro me inspirar com ideias, m&eacute;todos novos e feedbacks.
-          Busco uma vaga com possibilidade de crescimento onde eu possa usar todo o meu potencial e encontrar um lugar que me acolha
-          &mdash; mesmo sendo autista e possuir TDAH. <span style="color:rgba(23,255,62,.35);font-size:.67rem">(laudos dispon&iacute;veis se solicitado)</span>
-        </p>
-      </section>
-
-      <section class="cv-card" style="grid-column:1/-1"><h3>// SKILLS</h3>
-        <div class="cv-skills-grid">
-          <span class="cv-skill-tag key">Aten&ccedil;&atilde;o aos detalhes</span>
-          <span class="cv-skill-tag key">Pensamento cr&iacute;tico</span>
-          <span class="cv-skill-tag key">Curiosidade</span>
-          <span class="cv-skill-tag key">Responsabilidade</span>
-          <span class="cv-skill-tag key">Foco em resultado</span>
-          <span class="cv-skill-tag">&Eacute;tica</span>
-          <span class="cv-skill-tag">Gerenciamento de Tarefas</span>
-          <span class="cv-skill-tag">Organiza&ccedil;&atilde;o</span>
-          <span class="cv-skill-tag">Linux (b&aacute;sico)</span>
-          <span class="cv-skill-tag">Colabora&ccedil;&atilde;o</span>
-          <span class="cv-skill-tag">Gerenciamento de Tempo</span>
-          <span class="cv-skill-tag">Agilidade</span>
-          <span class="cv-skill-tag">Ingl&ecirc;s (fluente)</span>
-          <span class="cv-skill-tag">Design Visual</span>
-          <span class="cv-skill-tag">Trabalho em equipe</span>
-          <span class="cv-skill-tag">Criatividade</span>
-          <span class="cv-skill-tag">Pontualidade</span>
-          <span class="cv-skill-tag">GitHub</span>
-          <span class="cv-skill-tag">C Programming Language</span>
-        </div>
-      </section>
-    </div>
-    <div class="cv-links"><a class="cv-link" href="#aboutMe">[ about ]</a><a class="cv-link" href="#">[ github ]</a><a class="cv-link" href="#">[ linkedin ]</a></div>
   </div>
 </div>
 
