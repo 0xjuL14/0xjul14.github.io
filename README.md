@@ -1,3 +1,5 @@
 # 0xjul14.github.io
 
-Usando meu conhecimento para ter uma página no próprio Github!
+Meu cantinho na internet: um site pessoal onde estou brincando de montar um site e guardando minhas anotações. 
+
+https://0xjul14.github.io/
