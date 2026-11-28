@@ -137,7 +137,7 @@ tcp.flags.syn == 1           # pacotes SYN
 {id:7,tag:"cybersec",pu:false,title:"Reconhecimento Passivo — OSINT",date:"2025-05-10",prev:"Técnicas de coleta de informações sem interação direta com o alvo: Shodan, Maltego, theHarvester.",body:`<h3>// OSINT</h3><p>Coleta usando fontes públicas, sem alertar o alvo.</p><h3>// ferramentas</h3><pre>theHarvester -d alvo.com -b all\nshodan search "apache 2.4 port:80"\nwhois alvo.com\ndig alvo.com ANY</pre><h3>// Google Dorks</h3><pre>site:alvo.com filetype:pdf\nintitle:"index of" site:alvo.com\ninurl:admin site:alvo.com</pre><h3>// recursos</h3><p><code>Wayback Machine</code> · <code>crt.sh</code> · <code>Hunter.io</code></p><p class="note">// reconhecimento passivo = zero contato direto</p>`}
 ];
 
+// texto do "echo $STATUS" no painel about
 const ABOUT={
-  name:"juh / 0xjuL14 — estudante de cibersegurança",
   text:"Sempre estudando, sempre quebrando coisas"
 };

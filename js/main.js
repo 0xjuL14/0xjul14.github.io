@@ -1,32 +1,7 @@
 // 0xjuL14://notes — lógica da página (carregar depois de notes.js)
 
-// próximo id livre = maior id existente + 1 (evita ids repetidos)
-let nextId=Math.max(...NOTES.map(n=>n.id))+1,curTag="all",curSearch="",modalNoteId=null;
+let curTag="all",curSearch="";
 
-
-const ADMIN_HASH = "4ab49fc042406d6ba7867b9e2e0f9677ceb1240af624c20ca373518de5c5afcc";
-
-async function sha256(str){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-
-async function enterAdmin(){
-  const pwd = prompt("\u{1F510} senha admin:");
-  if(!pwd) return;
-  const hash = await sha256(pwd);
-  if(hash === ADMIN_HASH){
-    document.body.classList.add("admin-mode");
-    toast("// modo admin ativado \u26a1");
-  } else {
-    toast("// senha incorreta");
-  }
-}
-
-function exitAdmin(){
-  document.body.classList.remove("admin-mode");
-  toast("// modo admin desativado");
-}
 
 function syncAbout(){
   const dyn=document.querySelector(".about-text-dyn");
@@ -60,7 +35,7 @@ function setTag(t,btn){curTag=t;document.querySelectorAll(".tag-btn").forEach(b=
 function doSearch(v){curSearch=v;render();}
 
 function openNote(id){
-  const n=NOTES.find(x=>x.id===id); modalNoteId=id;
+  const n=NOTES.find(x=>x.id===id);
   document.getElementById("mTag").textContent=`// ${n.tag.toUpperCase()} · ${n.date}`;
   document.getElementById("mTitle").textContent=n.title;
   document.getElementById("mBody").innerHTML=n.body;
@@ -71,44 +46,8 @@ function openNote(id){
   if(n.body&&n.body.length>800) box.classList.add("wide"); else box.classList.remove("wide");
   document.getElementById("modalBg").classList.add("open");
 }
-function closeModal(){document.getElementById("modalBg").classList.remove("open");modalNoteId=null;}
+function closeModal(){document.getElementById("modalBg").classList.remove("open");}
 function bgClose(e){if(e.target===document.getElementById("modalBg"))closeModal();}
-function editFromModal(){const id=modalNoteId;closeModal();openEditor(id);}
-function deleteFromModal(){if(!modalNoteId)return;if(!confirm("Excluir esta nota?"))return;NOTES=NOTES.filter(n=>n.id!==modalNoteId);closeModal();render();toast("// nota excluída");}
-
-function openEditor(id){
-  document.getElementById("editId").value=id||"";
-  if(id){const n=NOTES.find(x=>x.id===id);document.getElementById("editorTitle").textContent="// EDITAR NOTA";document.getElementById("eTitle").value=n.title;document.getElementById("eTag").value=n.tag;document.getElementById("ePrev").value=n.prev;document.getElementById("eBody").value=n.body;}
-  else{document.getElementById("editorTitle").textContent="// NOVA NOTA";document.getElementById("eTitle").value="";document.getElementById("eTag").value="cybersec";document.getElementById("ePrev").value="";document.getElementById("eBody").value="";}
-  document.getElementById("editorBg").classList.add("open");
-}
-function openAboutEditor(){
-  document.getElementById("editorTitle").textContent="// EDITAR ABOUT";
-  document.getElementById("editId").value="about";
-  document.getElementById("eTitle").value=ABOUT.name;
-  document.getElementById("eTag").value="cybersec";
-  document.getElementById("ePrev").value=ABOUT.text;
-  document.getElementById("eBody").value="";
-  document.getElementById("editorBg").classList.add("open");
-}
-function closeEditor(){document.getElementById("editorBg").classList.remove("open");}
-function editorBgClose(e){if(e.target===document.getElementById("editorBg"))closeEditor();}
-// tags que usam a variante magenta (iguais às marcadas com .p na navegação)
-const PU_TAGS=["linux","ctf","clang","aulas","cripto"];
-
-function saveNote(){
-  const title=document.getElementById("eTitle").value.trim(),tag=document.getElementById("eTag").value,prev=document.getElementById("ePrev").value.trim(),body=document.getElementById("eBody").value.trim();
-  const idRaw=document.getElementById("editId").value,today=new Date().toISOString().slice(0,10);
-  // about: só precisa do título e do status
-  if(idRaw==="about"){if(!title||!prev){toast("// preencha título e status");return;}ABOUT.name=title;ABOUT.text=prev;syncAbout();closeEditor();toast("// about atualizado");return;}
-  if(!title||!prev||!body){toast("// preencha todos os campos");return;}
-  if(idRaw){const idx=NOTES.findIndex(n=>n.id===parseInt(idRaw));NOTES[idx]={...NOTES[idx],title,tag,prev,body,date:today,pu:PU_TAGS.includes(tag)};toast("// nota atualizada");}
-  else{NOTES.unshift({id:nextId++,tag,pu:PU_TAGS.includes(tag),title,date:today,prev,body});toast("// nota criada");}
-  closeEditor();render();
-}
-
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
-
 function tick(){document.getElementById("stR").textContent=new Date().toLocaleTimeString("pt-BR")+" · BRT · v2.7.0";}
 setInterval(tick,1000);tick();
 
@@ -123,7 +62,6 @@ initM();window.addEventListener("resize",initM);setInterval(rain,55);
 render();syncAbout();
 
 document.addEventListener("keydown",e=>{
-  if(e.ctrlKey&&e.shiftKey&&e.key==="A"){e.preventDefault();enterAdmin();return;}
-  if(e.key==="Escape"){if(document.getElementById("editorBg").classList.contains("open"))closeEditor();else if(document.getElementById("modalBg").classList.contains("open"))closeModal();}
+  if(e.key==="Escape"&&document.getElementById("modalBg").classList.contains("open"))closeModal();
   if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();document.getElementById("searchInput").focus();}
 });

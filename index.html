@@ -16,10 +16,6 @@
   <header>
     <div class="logo glitch">&gt;_ 0xjuL14 <span class="cur">_</span></div>
     <div class="sub">// sistema de anotações pessoal · cibersegurança · sistemas · devsecops</div>
-    <div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap">
-      <span id="adminBadge">&#9889; MODO ADMIN ATIVO</span>
-      <button id="adminExitBtn" onclick="exitAdmin()">[ sair do admin ]</button>
-    </div>
     <div id="bannerWrap" style="margin-top:.85rem;">
       <img src="https://raw.githubusercontent.com/0xjuL14/0xjuL14/8f1034a19e38e28781c943065fbf18a2a146b6f5/assets/0xjuL14%20banner%201400x400px%20alta%20qualidade.png" alt="0xjuL14 banner" style="width:100%;border:1px solid rgba(57,255,20,.25);display:block;">
     </div>
@@ -80,9 +76,6 @@
         <span class="about-chip">Linux &middot; DevSecOps</span>
       </div>
 
-      <div class="about-actions" style="margin-top:.9rem">
-        <button class="about-btn admin-only" onclick="openAboutEditor()">[ EDITAR ABOUT ]</button>
-      </div>
     </section>
   </div>
 
@@ -105,7 +98,6 @@
     <button class="tag-btn p" onclick="setTag('aulas',this)">[ AULAS ]</button>
   </nav>
 
-  <button id="addNoteBtn" class="admin-only" onclick="openEditor(null)"><span style="color:var(--p)">+</span> [ NOVA NOTA ]</button>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none">// nenhuma nota encontrada</div>
 </div>
@@ -117,29 +109,11 @@
     <div id="mTag"></div><div id="mTitle"></div>
     <div class="mbody" id="mBody"></div>
     <div id="mMeta"></div>
-    <div class="admin-only" style="display:flex;gap:.5rem;margin-top:1rem">
-      <button class="e-btn" onclick="editFromModal()" style="flex:0 0 auto;padding:.3rem .8rem">[ &#9998; editar ]</button>
-      <button class="e-btn danger" onclick="deleteFromModal()" style="flex:0 0 auto;padding:.3rem .8rem">[ &times; excluir ]</button>
-    </div>
-  </div>
-</div>
-
-<!-- EDITOR MODAL -->
-<div id="editorBg" onclick="editorBgClose(event)">
-  <div id="editorBox">
-    <h2 id="editorTitle" style="font-size:.85rem;color:var(--p);letter-spacing:.1em;margin-bottom:1rem">// NOVA NOTA</h2>
-    <input type="hidden" id="editId">
-    <div class="e-field"><label class="e-label">T&Iacute;TULO</label><input class="e-input" id="eTitle" placeholder="ex: Comandos nmap"></div>
-    <div class="e-field"><label class="e-label">TAG</label><select class="e-select" id="eTag"><option value="cybersec">cybersec</option><option value="linux">linux</option><option value="redes">redes</option><option value="ctf">ctf</option><option value="devsec">devsec</option><option value="clang">clang</option><option value="writeup">writeup</option><option value="aulas">aulas</option><option value="cripto">cripto</option></select></div>
-    <div class="e-field"><label class="e-label">PREVIEW</label><textarea class="e-textarea" id="ePrev" rows="2"></textarea></div>
-    <div class="e-field"><label class="e-label">CORPO (HTML permitido)</label><textarea class="e-textarea" id="eBody" rows="10"></textarea></div>
-    <div class="e-row"><button class="e-btn" onclick="closeEditor()">[ cancelar ]</button><button class="e-btn primary" onclick="saveNote()">[ &#10003; salvar ]</button></div>
   </div>
 </div>
 
 <div id="statusBar"><span id="stL">&gt; online | notas: 0</span><span id="stR"></span></div>
 </div>
-<div id="toast"></div>
 
 <script src="js/notes.js"></script>
 <script src="js/main.js"></script>
